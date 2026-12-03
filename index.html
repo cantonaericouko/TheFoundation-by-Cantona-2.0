@@ -37,7 +37,7 @@
     --line: rgba(247,245,239,0.14);
   }
   *{ margin:0; padding:0; box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
+  html{ scroll-behavior:smooth; scroll-padding-top:72px; /* clears the sticky nav on anchor jumps */ }
   body{
     background: var(--chalk);
     color: var(--ink);
@@ -88,50 +88,40 @@
   .reveal-stagger.in > *:nth-child(5){ transition-delay:0.45s; }
 
   /* ---------- NAV ---------- */
+  /* Opaque pitch background on purpose: the brand icon PNG has the same flat colour baked in,
+     so it blends in seamlessly. */
   nav{
     position:sticky; top:0; z-index:50;
-    background: rgba(31,61,43,0.96);
-    backdrop-filter: blur(6px);
+    background: var(--pitch);
     border-bottom:1px solid var(--line);
   }
+  /* Scroll progress is pinned to the nav's bottom edge so it takes no layout space */
   #progressBar{
-    position:sticky; top:0; z-index:51; height:3px; width:0%;
+    position:absolute; left:0; bottom:-1px; height:3px; width:0%;
     background: linear-gradient(90deg, var(--ochre), var(--ochre-bright));
     transition: width .1s linear;
   }
   .nav-inner{
     max-width:1080px; margin:0 auto; padding:10px 32px;
-    display:flex; align-items:center; justify-content:center;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
   }
-  .brand-header{
-    display:flex; justify-content:center; padding:12px 24px 4px;
-    background: var(--pitch);
+  .brand-mark{
+    display:flex; align-items:center; gap:12px; flex:0 0 auto;
+    color:var(--chalk); text-decoration:none;
   }
-  .brand-mark{ display:block; line-height:0; }
-  .brand-mark img{
-    width:240px; height:auto; display:block;
-    transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s ease;
-    animation: brandIn .9s ease-out backwards, brandGlow 2.4s ease-in-out .9s 2;
+  .brand-mark img{ display:block; height:44px; width:auto; }
+  .brand-text{ display:flex; flex-direction:column; gap:4px; }
+  .brand-name{
+    font-family:'Anton', sans-serif; text-transform:uppercase;
+    font-size:1.15rem; letter-spacing:0.05em; line-height:1;
   }
-  .brand-mark:hover img,
-  .brand-mark:focus-visible img{
-    transform: translateY(-4px) scale(1.05);
-    filter: drop-shadow(0 8px 22px rgba(214,168,92,0.5));
+  .brand-by{
+    font-family:'IBM Plex Mono', monospace; text-transform:uppercase;
+    font-size:0.58rem; letter-spacing:0.16em; line-height:1; color:var(--ochre-bright);
   }
-  .brand-mark:active img{ transform: scale(0.97); }
-  .brand-mark:focus-visible{ outline:2px solid var(--ochre-bright); outline-offset:4px; border-radius:16px; }
-  @keyframes brandIn{
-    from{ opacity:0; transform:translateY(-14px) scale(.94); }
-    to{ opacity:1; transform:none; }
-  }
-  @keyframes brandGlow{
-    0%,100%{ filter:drop-shadow(0 0 0 rgba(214,168,92,0)); }
-    50%{ filter:drop-shadow(0 0 18px rgba(214,168,92,0.55)); }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .brand-mark img{ animation:none; transition:none; }
-  }
-  .nav-links{ display:flex; gap:28px; }
+  .brand-mark:focus-visible{ outline:2px solid var(--ochre-bright); outline-offset:4px; border-radius:4px; }
+
+  .nav-links{ display:flex; align-items:center; gap:24px; }
   .nav-links a{
     font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
     letter-spacing:0.12em; text-transform:uppercase; color:var(--chalk);
@@ -152,83 +142,66 @@
   }
   .nav-links a.nav-cta::after{ display:none; }
   .nav-links a.nav-cta:hover{ background:var(--ochre-bright); color:var(--pitch-dark); }
-  .nav-toggle{ display:none; background:none; border:none; color:var(--chalk); font-size:1.4rem; cursor:pointer; }
+  .nav-toggle{
+    display:none; width:44px; height:44px; align-items:center; justify-content:center;
+    background:none; border:none; color:var(--chalk); font-size:1.5rem; cursor:pointer;
+  }
+  .nav-toggle:focus-visible{ outline:2px solid var(--ochre-bright); outline-offset:2px; }
 
-  @media (max-width:720px){
-    .nav-inner{ justify-content:flex-end; }
+  /* Collapse to a dropdown before the links get cramped */
+  @media (max-width:900px){
+    .nav-toggle{ display:flex; }
     .nav-links{
       position:absolute; top:100%; left:0; right:0;
-      background:var(--pitch); flex-direction:column; gap:0;
-      max-height:0; overflow:hidden; transition:max-height .3s ease;
+      background:var(--pitch); flex-direction:column; align-items:stretch; gap:0;
+      max-height:0; overflow:hidden;
+      visibility:hidden;                       /* keeps collapsed links out of the tab order */
+      transition:max-height .3s ease, visibility 0s linear .3s;
+    }
+    .nav-links.open{
+      max-height:420px; visibility:visible; transition-delay:0s;
       border-bottom:1px solid var(--line);
     }
-    .nav-links.open{ max-height:320px; }
     .nav-links a{ padding:14px 32px; border-top:1px solid var(--line); opacity:1; }
-    .nav-toggle{ display:block; }
+    .nav-links a::after{ display:none; }
+    .nav-links a.nav-cta{ margin:12px 32px 16px; padding:12px 16px; text-align:center; border-top:0; }
   }
 
   /* ---------- HERO ---------- */
+  /* Two columns on desktop: pitch + ethos + CTAs (left), "at a glance" facts (right).
+     Stacks to a single column below 900px. */
   header.hero{
     background:
       radial-gradient(circle at 85% 15%, rgba(214,168,92,0.16), transparent 45%),
       repeating-linear-gradient(180deg, var(--pitch) 0px, var(--pitch) 68px, var(--pitch-dark) 68px, var(--pitch-dark) 136px);
     color: var(--chalk);
-    padding:88px 0 96px;
-    position:relative;
+    padding:64px 0 72px;
     border-bottom:6px solid var(--ochre);
-    overflow:hidden;
   }
-  header.hero::before{
-    content:"";
-    position:absolute; inset:0;
-    background-image: linear-gradient(rgba(247,245,239,0.05) 1px, transparent 1px);
-    background-size: 100% 8px;
-    pointer-events:none;
-  }
-  .hero-ball{
-    position:absolute; right:-60px; top:20px; width:340px; height:340px;
-    border:1px solid rgba(214,168,92,0.22); border-radius:50%;
-    animation: spin 60s linear infinite;
-    pointer-events:none;
-  }
-  .hero-ball::before, .hero-ball::after{
-    content:""; position:absolute; inset:0; border-radius:50%;
-    border:1px solid rgba(214,168,92,0.12);
-  }
-  .hero-ball::before{ transform:scale(0.7); }
-  .hero-ball::after{ transform:scale(0.4); }
-  @keyframes spin{ to{ transform:rotate(360deg); } }
-
-  .hero-inner{ position:relative; z-index:1; }
-  .hero-tag{ margin-bottom:22px; }
-  .hero h1{
-    font-size:clamp(2.6rem, 7vw, 5.2rem);
-    color:var(--chalk);
-    max-width:760px;
-    opacity:0;
-    animation: rise 0.7s ease-out 0.1s forwards;
-  }
-  .hero h1 span{ color:var(--ochre-bright); }
-  .hero p.lede{
-    font-family:'Newsreader', serif;
-    font-style:italic;
-    font-size:1.18rem;
-    color: rgba(247,245,239,0.82);
-    max-width:520px;
-    margin-top:22px;
-    opacity:0;
-    animation: rise 0.7s ease-out 0.3s forwards;
+  .hero-grid{
+    display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+    gap:56px; align-items:center;
+    animation: rise 0.7s ease-out both;      /* single, quiet entrance */
   }
   @keyframes rise{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
 
-  .hero-cta{
-    margin-top:44px;
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
-    opacity:0;
-    animation: rise 0.7s ease-out 0.5s forwards;
+  .hero-tag{ margin-bottom:20px; }
+  .hero h1{ font-size:clamp(2.5rem, 5.4vw, 4.2rem); color:var(--chalk); }
+  .hero h1 span{ color:var(--ochre-bright); }
+  .hero p.lede{
+    font-style:italic; font-size:1.12rem; line-height:1.6;
+    color:rgba(247,245,239,0.85); max-width:520px; margin-top:20px;
   }
+
+  /* The ethos, as scannable tags */
+  .hero-values{ list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+  .hero-values li{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--chalk);
+    padding:6px 12px; border:1px solid rgba(247,245,239,0.24); border-radius:999px;
+  }
+
+  .hero-cta{ margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; }
   .btn-primary, .btn-secondary{
     font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
     letter-spacing:0.1em; text-transform:uppercase; font-weight:600;
@@ -239,26 +212,48 @@
   .btn-primary:hover{ background:var(--ochre-bright); border-color:var(--ochre-bright); transform:translateY(-1px); }
   .btn-secondary{ background:transparent; color:var(--chalk); border:1px solid rgba(247,245,239,0.32); font-weight:500; }
   .btn-secondary:hover{ border-color:var(--ochre-bright); color:var(--ochre-bright); transform:translateY(-1px); }
-  .scroll-cue{
-    margin-top:56px; display:flex; align-items:center; gap:10px;
-    font-family:'IBM Plex Mono', monospace; font-size:0.66rem; letter-spacing:0.14em;
-    text-transform:uppercase; color:rgba(247,245,239,0.5);
+  .btn-primary:focus-visible, .btn-secondary:focus-visible{ outline:2px solid var(--ochre-bright); outline-offset:3px; }
+
+  .hero-meta{
+    margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.04em; line-height:1.7; color:rgba(247,245,239,0.7);
   }
-  .scroll-line{
-    width:1px; height:34px; background:linear-gradient(180deg, var(--ochre-bright), transparent);
-    position:relative; overflow:hidden;
+  .hero-meta a{ color:var(--ochre-bright); text-underline-offset:3px; }
+
+  /* "At a glance" card: the facts people look for first */
+  .hero-card{
+    background:rgba(20,42,29,0.78);
+    border:1px solid rgba(247,245,239,0.18); border-top:3px solid var(--ochre);
+    border-radius:2px; padding:24px 28px 12px;
   }
-  .scroll-line::after{
-    content:""; position:absolute; left:0; top:-100%; width:100%; height:100%;
-    background:var(--ochre-bright);
-    animation: scrollDown 2s ease-in-out infinite;
+  .hero-card__head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+  .hero-card__head h2{ font-size:1.15rem; letter-spacing:0.04em; color:var(--chalk); }
+  .facts > div{
+    display:grid; grid-template-columns:76px 1fr; gap:16px;
+    padding:13px 0; border-top:1px solid var(--line);
   }
-  @keyframes scrollDown{ 0%{ top:-100%; } 60%{ top:100%; } 100%{ top:100%; } }
+  .facts dt{
+    font-family:'IBM Plex Mono', monospace; font-size:0.66rem; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--ochre-bright); padding-top:4px;
+  }
+  .facts dd{ font-size:1.02rem; line-height:1.45; }
+  .facts a{ text-decoration:underline; text-decoration-color:var(--ochre-bright); text-underline-offset:3px; }
+  .facts a:hover{ color:var(--ochre-bright); }
+
+  @media (max-width:900px){
+    header.hero{ padding:48px 0 56px; }
+    .hero-grid{ grid-template-columns:1fr; gap:36px; }
+  }
+  .hero-card .pilot-badge{ white-space:nowrap; flex:0 0 auto; }
   @media (max-width:640px){
-    .hero-cta{ flex-direction:column; align-items:flex-start; }
+    .hero-tag{ letter-spacing:0.14em; font-size:0.66rem; }   /* keeps the eyebrow on one line */
+    .hero-card__head h2{ font-size:1.05rem; }
+    .hero-cta{ flex-direction:column; align-items:stretch; }
     .btn-primary, .btn-secondary{ width:100%; text-align:center; }
-    .scroll-cue{ display:none; }
+    .hero-card{ padding:20px 20px 8px; }
+    .facts > div{ grid-template-columns:64px 1fr; gap:12px; }
   }
+
 
   /* ---------- CORE VALUES ---------- */
   .values{ background:var(--chalk); padding-bottom:60px; }
@@ -1118,39 +1113,74 @@
 </head>
 <body>
 
-<div class="brand-header" id="top">
-  <a class="brand-mark" href="#top" aria-label="The Foundation home"><img src="assets/logo-stacked-reversed.png" alt="The Foundation by Cantona Ouko" width="240" height="182"></a>
-</div>
-<nav>
+<!-- ===== NAV: brand mark + links in a single compact bar ===== -->
+<nav id="top" aria-label="Primary">
+  <div id="progressBar" aria-hidden="true"></div>
   <div class="nav-inner">
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <a class="brand-mark" href="#top">
+      <img src="assets/icon-reversed-trimmed.png" alt="" width="36" height="44">
+      <span class="brand-text">
+        <span class="brand-name">The Foundation</span>
+        <span class="brand-by">by Cantona Ouko</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
     <div class="nav-links" id="navLinks">
       <a href="#values">Values</a>
       <a href="#story">Journey</a>
       <a href="#pillars">Program</a>
       <a href="#audience">Who It's For</a>
       <a href="#pilot">Season Zero</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact" class="nav-cta">Get Involved</a>
     </div>
   </div>
 </nav>
-<div id="progressBar"></div>
 
+<!-- ===== HERO: what it is, who it's for, the key facts and the next step, all above the fold ===== -->
 <header class="hero">
-  <div class="hero-ball"></div>
-  <div class="container hero-inner">
-    <div class="eyebrow hero-tag">Mentorship &nbsp;·&nbsp; Rugby</div>
-    <h1>Every starter<br>was once<br><span>a walk-on.</span></h1>
-    <p class="lede">The Foundation is the founder's mentorship program for young rugby players — built on the same road that took him from a high school pitch to a Kabras RFC starting jersey. At its core: a player's education matters as much as his game.</p>
+  <div class="container hero-grid">
 
-    <div class="hero-cta">
-      <a href="#contact" class="btn-primary">Register Interest</a>
-      <a href="#pillars" class="btn-secondary">See the Program</a>
+    <!-- Left: the pitch, the ethos and the call to action -->
+    <div class="hero-copy">
+      <div class="eyebrow hero-tag">Rugby Mentorship &nbsp;&middot;&nbsp; Season Zero Pilot</div>
+      <h1>Every starter<br>was once<br><span>a walk-on.</span></h1>
+      <p class="lede">A mentorship program for young rugby players, built on the road from a high school pitch to a starting jersey &mdash; where education matters as much as the game.</p>
+
+      <ul class="hero-values" aria-label="What The Foundation stands for">
+        <li>Education first</li>
+        <li>Passion for the game</li>
+        <li>Discipline &amp; character</li>
+        <li>Faith-guided</li>
+      </ul>
+
+      <div class="hero-cta">
+        <a href="https://tally.so/r/Eqk5oo" class="btn-primary" target="_blank" rel="noopener">Join the Interest List</a>
+        <a href="https://wa.me/254797243706?text=Hi%2C%20I%27m%20interested%20in%20The%20Foundation" class="btn-secondary" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+
+      <p class="hero-meta">
+        Founded by Cantona Eric Ouko &nbsp;&middot;&nbsp;
+        <a href="mailto:thefoundationmentor@gmail.com">thefoundationmentor@gmail.com</a>
+      </p>
     </div>
-    <div class="scroll-cue reveal">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
+
+    <!-- Right: the facts people look for first -->
+    <aside class="hero-card" aria-labelledby="glance-title">
+      <div class="hero-card__head">
+        <h2 id="glance-title">Season Zero at a glance</h2>
+        <span class="pilot-badge">In planning</span>
+      </div>
+      <dl class="facts">
+        <div><dt>Who</dt><dd>High school &amp; campus rugby players</dd></div>
+        <div><dt>Cohort</dt><dd>8&ndash;12 players &middot; limited spots</dd></div>
+        <div><dt>Length</dt><dd>6&ndash;8 weeks &middot; weekly ~90-min sessions</dd></div>
+        <div><dt>Where</dt><dd>Kakamega &rarr; Nairobi</dd></div>
+        <div><dt>Cost</dt><dd>Free for the pilot season</dd></div>
+        <div><dt>Safety</dt><dd><a href="safeguarding.html">Safeguarding policy</a> shared with every family</dd></div>
+      </dl>
+    </aside>
+
   </div>
 </header>
 
@@ -1673,10 +1703,12 @@
 
     io.observe(cta);
 
-    // Only show on mobile, and only after scrolling past the hero
+    // Only show on mobile, and only once the hero's own CTAs have scrolled out of view
+    var heroCta = document.querySelector('.hero-cta');
     function update() {
       if (!mobile.matches) { sticky.style.display = ''; return; }
-      sticky.style.display = window.scrollY > 400 ? 'block' : 'none';
+      var pastHero = heroCta ? heroCta.getBoundingClientRect().bottom < 0 : window.scrollY > 400;
+      sticky.style.display = pastHero ? 'block' : 'none';
     }
     window.addEventListener('scroll', update);
     window.addEventListener('resize', update);
