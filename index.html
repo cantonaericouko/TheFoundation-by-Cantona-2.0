@@ -434,6 +434,24 @@
   }
   .audience-card p{ color:var(--slate); font-size:0.94rem; line-height:1.6; margin-top:10px; }
 
+
+  /* ---------- SEASON ZERO IN TRAINING ---------- */
+  .training{ background:var(--chalk); padding-bottom:40px; }
+  .training-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; }
+  .t-media{ position:relative; height:300px; overflow:hidden; border-radius:4px; background:var(--pitch-dark); }
+  .t-media img, .t-media video{ width:100%; height:100%; object-fit:cover; display:block; }
+  .t-media figcaption{
+    position:absolute; left:0; right:0; bottom:0; padding:28px 18px 12px; pointer-events:none;
+    background:linear-gradient(0deg, rgba(20,42,29,0.92), transparent);
+    color:var(--chalk); font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.08em; text-transform:uppercase; font-weight:600;
+  }
+  .t-media:has(video) figcaption{ top:0; bottom:auto; padding:12px 18px 28px; background:linear-gradient(180deg, rgba(20,42,29,0.85), transparent); }
+  .t-media img.pos-top{ object-position:50% 22%; }
+  .t-media img.pos-mid{ object-position:50% 28%; }
+  .training-note{ margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:0.7rem; line-height:1.6; color:var(--slate); }
+  @media (max-width:680px){ .training-grid{ grid-template-columns:1fr; } .t-media{ height:240px; } }
+
   /* ---------- PHOTO GALLERY ---------- */
   .gallery{ background:var(--chalk); padding-top:0; }
   .gallery-grid{
@@ -1345,6 +1363,38 @@
     <blockquote>Guided by grace, fueled by faith.</blockquote>
   </div>
 </div>
+
+<section class="training" id="training">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Season Zero &middot; Kakamega</div>
+      <h2>Real sessions, on real pitches.</h2>
+      <p>Training with high school players in Kakamega &mdash; technique, conditioning and the habits that carry a player from the bench to a starting jersey.</p>
+    </div>
+    <div class="training-grid reveal-stagger">
+      <figure class="t-media">
+        <video controls preload="none" playsinline poster="assets/training/drills-poster.jpg" aria-label="Players working through a conditioning drill on the pitch">
+          <source src="assets/training/drills.mp4" type="video/mp4">
+        </video>
+        <figcaption>Conditioning drill</figcaption>
+      </figure>
+      <figure class="t-media">
+        <video controls preload="none" playsinline poster="assets/training/running-poster.jpg" aria-label="Players running a full-pitch session">
+          <source src="assets/training/running.mp4" type="video/mp4">
+        </video>
+        <figcaption>Full-pitch session</figcaption>
+      </figure>
+      <figure class="t-media">
+        <img class="pos-mid" src="assets/training/coach-field.jpg" alt="Cantona coaching on the pitch during a Season Zero session in Kakamega" width="900" height="1200" loading="lazy">
+        <figcaption>Coaching on the pitch</figcaption>
+      </figure>
+      <figure class="t-media">
+        <img class="pos-top" src="assets/training/coach-huddle.jpg" alt="Cantona giving instruction to players during a Season Zero session" width="900" height="1200" loading="lazy">
+        <figcaption>Instruction between drills</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
 <section class="gallery">
   <div class="container">
