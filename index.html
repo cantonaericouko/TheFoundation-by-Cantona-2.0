@@ -434,6 +434,35 @@
   }
   .audience-card p{ color:var(--slate); font-size:0.94rem; line-height:1.6; margin-top:10px; }
 
+
+  /* ---------- SEASON ZERO IN TRAINING ---------- */
+  .training{ background:var(--chalk); padding-bottom:40px; }
+  .training-banner{ margin-bottom:16px; height:480px; }
+  .training-banner img{ object-position:50% 30%; }
+  .training-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .training-grid + .training-grid{ margin-top:16px; }
+  .training-grid.photos{ grid-template-columns:repeat(6, 1fr); }
+  .training-grid.photos .t-media{ grid-column:span 2; }
+  .training-grid.photos .t-media:nth-child(n+4){ grid-column:span 3; }
+  .t-media{ position:relative; height:280px; overflow:hidden; border-radius:4px; background:var(--pitch-dark); }
+  .t-media img, .t-media video{ width:100%; height:100%; object-fit:cover; display:block; }
+  .t-media video.portrait{ object-fit:contain; }   /* tall phone clip: show it whole, don't crop */
+  .t-media figcaption{
+    position:absolute; left:0; right:0; bottom:0; padding:28px 18px 12px; pointer-events:none;
+    background:linear-gradient(0deg, rgba(20,42,29,0.92), transparent);
+    color:var(--chalk); font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.08em; text-transform:uppercase; font-weight:600;
+  }
+  /* captions on video tiles sit at the top so they never cover the player controls */
+  .t-media:has(video) figcaption{ top:0; bottom:auto; padding:12px 18px 28px; background:linear-gradient(180deg, rgba(20,42,29,0.85), transparent); }
+  .t-media img.pos-top{ object-position:50% 22%; }
+  .t-media img.pos-mid{ object-position:50% 28%; }
+  .t-media img.pos-face{ object-position:50% 40%; }
+  .t-media img.pos-oneonone{ object-position:50% 25%; }
+  .training-note{ margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:0.7rem; line-height:1.6; color:var(--slate); }
+  @media (max-width:900px){ .training-grid{ grid-template-columns:repeat(2, 1fr); } .training-grid.photos{ grid-template-columns:repeat(2, 1fr); } .training-grid.photos .t-media, .training-grid.photos .t-media:nth-child(n+4){ grid-column:auto; } .training-grid.photos .t-media:last-child{ grid-column:1 / -1; } }
+  @media (max-width:600px){ .training-grid, .training-grid.photos{ grid-template-columns:1fr; } .training-grid.photos .t-media:last-child{ grid-column:auto; } .t-media{ height:240px; } .training-banner{ height:280px; } }
+
   /* ---------- PHOTO GALLERY ---------- */
   .gallery{ background:var(--chalk); padding-top:0; }
   .gallery-grid{
@@ -1031,7 +1060,7 @@
       "jobTitle": "Founder & Rugby Athlete",
       "affiliation": {
         "@type": "SportsTeam",
-        "name": "Kabras Sugar RFC"
+        "name": "Kenya Harlequins RFC"
       },
       "alumniOf": {
         "@type": "EducationalOrganization",
@@ -1238,7 +1267,7 @@
   <div class="bio-strip__text">
     <p class="bio-strip__name">Cantona Eric Ouko</p>
     <p class="bio-strip__line">
-      Biochemistry graduate of Masinde Muliro University and a Kabras RFC player.
+      Biochemistry graduate of Masinde Muliro University and former Kabras RFC player, now signed with Kenya Harlequins &mdash; one of Kenya&rsquo;s oldest clubs, known for its rich history and strong club culture &mdash; from January 2027.
       He built The Foundation to give young players the roadmap he had to figure out alone.
     </p>
   </div>
@@ -1295,6 +1324,11 @@
         </div>
       </div>
       <div class="t-item reveal">
+        <div class="t-year">January 2027</div>
+        <h3>A new chapter at Kenya Harlequins</h3>
+        <p>Signed with Kenya Harlequins &mdash; one of the oldest clubs in the country, with a rich history and a strong club culture built over generations &mdash; and carrying the same lessons into a new environment.</p>
+      </div>
+      <div class="t-item reveal">
         <div class="t-year">Now</div>
         <h3>Building The Foundation</h3>
         <p>Turning that road into a program — so the next player climbing it doesn't have to figure out every step alone.</p>
@@ -1340,6 +1374,62 @@
     <blockquote>Guided by grace, fueled by faith.</blockquote>
   </div>
 </div>
+
+<section class="training" id="training">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Season Zero &middot; Kakamega</div>
+      <h2>Real sessions, on real pitches.</h2>
+      <p>Training with high school players in Kakamega &mdash; technique, conditioning and the habits that carry a player from the bench to a starting jersey.</p>
+    </div>
+    <figure class="t-media training-banner reveal">
+      <img src="assets/training/squad-group.jpg" alt="The Season Zero squad and coach together after a training session in Kakamega" width="1280" height="963" loading="lazy">
+      <figcaption>The Season Zero squad &middot; Kakamega</figcaption>
+    </figure>
+    <div class="training-grid reveal-stagger">
+      <figure class="t-media">
+        <video controls preload="none" playsinline poster="assets/training/drills-poster.jpg" aria-label="Players working through a conditioning drill on the pitch">
+          <source src="assets/training/drills.mp4" type="video/mp4">
+        </video>
+        <figcaption>Conditioning drill</figcaption>
+      </figure>
+      <figure class="t-media">
+        <video controls preload="none" playsinline poster="assets/training/running-poster.jpg" aria-label="Players doing running drills across the pitch">
+          <source src="assets/training/running.mp4" type="video/mp4">
+        </video>
+        <figcaption>Running drills</figcaption>
+      </figure>
+      <figure class="t-media">
+        <video class="portrait" controls preload="none" playsinline poster="assets/training/team-talk-poster.jpg" aria-label="Cantona speaking to the squad before a drill">
+          <source src="assets/training/team-talk.mp4" type="video/mp4">
+        </video>
+        <figcaption>Team talk</figcaption>
+      </figure>
+    </div>
+    <div class="training-grid photos reveal-stagger">
+      <figure class="t-media">
+        <img class="pos-mid" src="assets/training/coach-field.jpg" alt="Cantona coaching on the pitch during a Season Zero session in Kakamega" width="900" height="1200" loading="lazy">
+        <figcaption>Coaching on the pitch</figcaption>
+      </figure>
+      <figure class="t-media">
+        <img class="pos-face" src="assets/training/coach-address.jpg" alt="Cantona addressing the squad in a circle on the pitch" width="900" height="1200" loading="lazy">
+        <figcaption>Briefing the squad</figcaption>
+      </figure>
+      <figure class="t-media">
+        <img class="pos-face" src="assets/training/squad-lineup.jpg" alt="Players lined up on the pitch during a drill" width="900" height="1200" loading="lazy">
+        <figcaption>Drill line-up</figcaption>
+      </figure>
+      <figure class="t-media">
+        <img class="pos-top" src="assets/training/coach-huddle.jpg" alt="Cantona giving instruction to players during a Season Zero session" width="900" height="1200" loading="lazy">
+        <figcaption>Instruction between drills</figcaption>
+      </figure>
+      <figure class="t-media">
+        <img class="pos-oneonone" src="assets/training/coach-oneonone.jpg" alt="Cantona coaching a player one-on-one" width="900" height="1200" loading="lazy">
+        <figcaption>One-on-one coaching</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
 <section class="gallery">
   <div class="container">
