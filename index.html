@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/hero/hero.css">
 <style>
   :root{
     --pitch: #1F3D2B;
@@ -1166,15 +1167,24 @@
   </div>
 </nav>
 
-<!-- ===== HERO: what it is, who it's for, the key facts and the next step, all above the fold ===== -->
+<!-- ===== HERO ISLAND: React/Motion hero (source: src/, built to assets/hero/ with `npm run build`).
+     The noscript block keeps the headline and pitch available without JavaScript. ===== -->
+<div id="foundation-hero" role="region" aria-label="The Foundation">
+  <noscript>
+    <div class="container" style="padding:64px 0">
+      <h1>Every starter was once a walk-on.</h1>
+      <p class="lede" style="color:var(--ink)">A mentorship program for young rugby players, built on the road from a high school pitch to a starting jersey &mdash; where education matters as much as the game.</p>
+    </div>
+  </noscript>
+</div>
+
+<!-- ===== HERO FACTS: who it's for, the key facts and the next step ===== -->
 <header class="hero">
   <div class="container hero-grid">
 
     <!-- Left: the pitch, the ethos and the call to action -->
     <div class="hero-copy">
       <div class="eyebrow hero-tag">Rugby Mentorship &nbsp;&middot;&nbsp; Season Zero Pilot</div>
-      <h1>Every starter<br>was once<br><span>a walk-on.</span></h1>
-      <p class="lede">A mentorship program for young rugby players, built on the road from a high school pitch to a starting jersey &mdash; where education matters as much as the game.</p>
 
       <ul class="hero-values" aria-label="What The Foundation stands for">
         <li>Education first</li>
@@ -1805,5 +1815,6 @@
     update();
   })();
 </script>
+<script type="module" src="assets/hero/hero.js"></script>
 </body>
 </html>

@@ -1,0 +1,92 @@
+/*
+ * Tailwind for the hero island only.
+ * - No preflight: the static site has its own reset and we must not restyle it.
+ * - Utilities are left un-layered so they are not beaten by the site's un-layered rules (e.g. `*{margin:0}`).
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css';
+
+/* Self-hosted fonts (bundled by Vite into assets/hero/) */
+@import '@fontsource/inter/latin-900.css';
+/* Latin-only subset of the variable font (the full file ships every script) */
+@font-face {
+  font-family: 'Figtree Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+/*
+ * Brand mapping: the component's own tokens remapped to The Foundation palette.
+ * The ID selector outranks the component's injected :root-level defaults.
+ */
+#foundation-hero .ea-hero {
+  --color-ea-page: #f7f5ef; /* chalk */
+  --color-ea-accent: #b8863b; /* ochre */
+  --color-ea-ink: #142a1d; /* pitch-dark */
+  --color-ea-muted: #4a5a52; /* slate */
+  --color-ea-paper: #ece6d6;
+  --font-ea-sans: 'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-ea-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* Sit under the site's sticky nav (≈72px) instead of a full extra screen */
+#foundation-hero .ea-hero {
+  min-height: calc(100svh - 72px);
+}
+
+/*
+ * Mini-preflight, scoped to the island. Tailwind's preflight is deliberately not loaded (it would restyle the
+ * whole static site), so the few resets the component relies on are applied here at zero specificity.
+ */
+/* zero specificity: ID inside :where */ :where(#foundation-hero) :where(*, ::before, ::after) {
+  box-sizing: border-box;
+  border: 0 solid;
+}
+:where(#foundation-hero) :where(ul, ol) {
+  list-style: none;
+}
+:where(#foundation-hero) :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+:where(#foundation-hero) :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+:where(#foundation-hero) :where(h1, h2, p, hr, figure) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+:where(#foundation-hero) :where(img, svg) {
+  vertical-align: middle;
+}
+
+/* The host keeps its own nav, so the hero has a single grid row (the component assumes navbar + stage) */
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  #foundation-hero .ea-hero {
+    grid-template-rows: 1fr;
+  }
+}
+
+/*
+ * The component declares its font/colour utilities inside `@layer utilities`, and layered rules lose to the host
+ * page's un-layered ones (e.g. the site's `h1 { font-family: Anton }`). Re-assert them un-layered, scoped to the island.
+ */
+#foundation-hero .font-ea-display { font-family: var(--font-ea-display); }
+#foundation-hero .font-ea-sans { font-family: var(--font-ea-sans); }
+#foundation-hero .font-ea-mono { font-family: var(--font-ea-mono); }
+
+/* The site styles every <section> with 88px vertical padding; the hero section must not inherit it */
+#foundation-hero section.ea-hero {
+  padding: 0;
+}
+
+/* Until a cut-out portrait is supplied, the paper sheet it would stand on is hidden on small screens */
+#foundation-hero .ea-figure:not(:has(.ea-portrait))::after {
+  display: none;
+}
